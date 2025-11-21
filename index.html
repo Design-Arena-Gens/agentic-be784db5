@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتج حصري - عرض خاص</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-section {
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            font-size: 1.5em;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .shipping-free {
+            background: #00d084;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .cta-button {
+            display: block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 30px auto;
+            max-width: 400px;
+            box-shadow: 0 5px 25px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 35px rgba(245, 87, 108, 0.6);
+        }
+
+        .order-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .guarantee {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .guarantee-title {
+            font-size: 1.5em;
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .testimonials {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .testimonial {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-right: 4px solid #667eea;
+        }
+
+        .countdown {
+            background: #ff6b6b;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .price {
+                font-size: 2em;
+            }
+
+            .hero-section {
+                padding: 20px;
+            }
+
+            .order-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎁 عرض حصري لفترة محدودة</h1>
+            <div class="badge">✨ عرض خاص - مخزون محدود ✨</div>
+        </header>
+
+        <div class="countdown">
+            ⏰ العرض ينتهي خلال: <span id="countdown">23:59:45</span>
+        </div>
+
+        <div class="hero-section">
+            <div class="product-image">
+                📦 صورة المنتج الحصري
+                <br>
+                <small style="font-size: 0.6em;">منتج عالي الجودة</small>
+            </div>
+
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 20px;">منتج استثنائي بجودة عالية</h2>
+            <p style="text-align: center; font-size: 1.2em; color: #666; margin-bottom: 30px;">
+                احصل على هذا المنتج الرائع بسعر خاص وتوصيل مجاني إلى جميع أنحاء الجزائر
+            </p>
+
+            <div class="price-section">
+                <div class="old-price">السعر العادي: 5000 دج</div>
+                <div class="price">3500 دج</div>
+                <p style="font-size: 1.2em;">وفر 1500 دينار جزائري!</p>
+                <div class="shipping-free">🚚 التوصيل مجاني في كامل التراب الوطني</div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <div class="feature-title">جودة عالية</div>
+                <p>منتج مصنوع من أفضل المواد لضمان الجودة والمتانة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-title">توصيل مجاني</div>
+                <p>نوصل لباب بيتك في جميع الولايات دون أي تكاليف إضافية</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <div class="feature-title">الدفع عند الاستلام</div>
+                <p>ادفع فقط عندما يصلك المنتج وتتأكد منه</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <div class="feature-title">ضمان الاسترجاع</div>
+                <p>إمكانية الاسترجاع خلال 7 أيام إذا لم يعجبك المنتج</p>
+            </div>
+        </div>
+
+        <div class="guarantee">
+            <div class="guarantee-title">✅ ضمان رضاك 100%</div>
+            <p>نحن واثقون من جودة منتجنا. إذا لم تكن راضياً تماماً، يمكنك إرجاعه خلال 7 أيام واسترجاع أموالك كاملة!</p>
+        </div>
+
+        <div class="testimonials">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">آراء عملائنا السعداء</h2>
+
+            <div class="testimonial">
+                <p><strong>أحمد من الجزائر العاصمة:</strong></p>
+                <p>"منتج رائع وجودة ممتازة! وصلني في وقت قياسي والتوصيل كان مجاني فعلاً. أنصح به بشدة! ⭐⭐⭐⭐⭐"</p>
+            </div>
+
+            <div class="testimonial">
+                <p><strong>فاطمة من وهران:</strong></p>
+                <p>"كنت متردرة في البداية لكن المنتج فاق توقعاتي. السعر ممتاز والجودة عالية. شكراً لكم! ⭐⭐⭐⭐⭐"</p>
+            </div>
+
+            <div class="testimonial">
+                <p><strong>محمد من قسنطينة:</strong></p>
+                <p>"التعامل محترم والتوصيل سريع. المنتج كما في الوصف تماماً. سأطلب مرة أخرى بالتأكيد! ⭐⭐⭐⭐⭐"</p>
+            </div>
+        </div>
+
+        <a href="#order" class="cta-button">اطلب الآن - 3500 دج فقط</a>
+
+        <div class="order-form" id="order">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">📝 اطلب منتجك الآن</h2>
+
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>الاسم الكامل *</label>
+                    <input type="text" name="name" required placeholder="أدخل اسمك الكامل">
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الهاتف *</label>
+                    <input type="tel" name="phone" required placeholder="0555 123 456">
+                </div>
+
+                <div class="form-group">
+                    <label>الولاية *</label>
+                    <select name="wilaya" required>
+                        <option value="">اختر الولاية</option>
+                        <option value="Adrar">أدرار</option>
+                        <option value="Chlef">الشلف</option>
+                        <option value="Laghouat">الأغواط</option>
+                        <option value="Oum El Bouaghi">أم البواقي</option>
+                        <option value="Batna">باتنة</option>
+                        <option value="Béjaïa">بجاية</option>
+                        <option value="Biskra">بسكرة</option>
+                        <option value="Béchar">بشار</option>
+                        <option value="Blida">البليدة</option>
+                        <option value="Bouira">البويرة</option>
+                        <option value="Tamanrasset">تمنراست</option>
+                        <option value="Tébessa">تبسة</option>
+                        <option value="Tlemcen">تلمسان</option>
+                        <option value="Tiaret">تيارت</option>
+                        <option value="Tizi Ouzou">تيزي وزو</option>
+                        <option value="Alger">الجزائر</option>
+                        <option value="Djelfa">الجلفة</option>
+                        <option value="Jijel">جيجل</option>
+                        <option value="Sétif">سطيف</option>
+                        <option value="Saïda">سعيدة</option>
+                        <option value="Skikda">سكيكدة</option>
+                        <option value="Sidi Bel Abbès">سيدي بلعباس</option>
+                        <option value="Annaba">عنابة</option>
+                        <option value="Guelma">قالمة</option>
+                        <option value="Constantine">قسنطينة</option>
+                        <option value="Médéa">المدية</option>
+                        <option value="Mostaganem">مستغانم</option>
+                        <option value="M'Sila">المسيلة</option>
+                        <option value="Mascara">معسكر</option>
+                        <option value="Ouargla">ورقلة</option>
+                        <option value="Oran">وهران</option>
+                        <option value="El Bayadh">البيض</option>
+                        <option value="Illizi">إليزي</option>
+                        <option value="Bordj Bou Arreridj">برج بوعريريج</option>
+                        <option value="Boumerdès">بومرداس</option>
+                        <option value="El Tarf">الطارف</option>
+                        <option value="Tindouf">تندوف</option>
+                        <option value="Tissemsilt">تيسمسيلت</option>
+                        <option value="El Oued">الوادي</option>
+                        <option value="Khenchela">خنشلة</option>
+                        <option value="Souk Ahras">سوق أهراس</option>
+                        <option value="Tipaza">تيبازة</option>
+                        <option value="Mila">ميلة</option>
+                        <option value="Aïn Defla">عين الدفلى</option>
+                        <option value="Naâma">النعامة</option>
+                        <option value="Aïn Témouchent">عين تموشنت</option>
+                        <option value="Ghardaïa">غرداية</option>
+                        <option value="Relizane">غليزان</option>
+                        <option value="Timimoun">تيميمون</option>
+                        <option value="Bordj Badji Mokhtar">برج باجي مختار</option>
+                        <option value="Ouled Djellal">أولاد جلال</option>
+                        <option value="Béni Abbès">بني عباس</option>
+                        <option value="In Salah">عين صالح</option>
+                        <option value="In Guezzam">عين قزام</option>
+                        <option value="Touggourt">تقرت</option>
+                        <option value="Djanet">جانت</option>
+                        <option value="El M'Ghair">المغير</option>
+                        <option value="El Meniaa">المنيعة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>العنوان الكامل *</label>
+                    <textarea name="address" rows="3" required placeholder="أدخل عنوانك بالتفصيل"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>الكمية</label>
+                    <select name="quantity">
+                        <option value="1">1 - 3500 دج</option>
+                        <option value="2">2 - 7000 دج</option>
+                        <option value="3">3 - 10500 دج</option>
+                        <option value="4">4 - 14000 دج</option>
+                        <option value="5">5 - 17500 دج</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="cta-button" style="width: 100%;">
+                    ✅ تأكيد الطلب - الدفع عند الاستلام
+                </button>
+
+                <p style="text-align: center; margin-top: 20px; color: #666;">
+                    🔒 معلوماتك آمنة ومحمية | التوصيل مجاني | الدفع عند الاستلام
+                </p>
+            </form>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 - جميع الحقوق محفوظة</p>
+            <p>للاستفسار: contact@example.dz | 0555 123 456</p>
+        </footer>
+    </div>
+
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            let [hours, minutes, seconds] = countdownElement.textContent.split(':').map(Number);
+
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+            }
+            if (minutes < 0) {
+                minutes = 59;
+                hours--;
+            }
+            if (hours < 0) {
+                hours = 23;
+                minutes = 59;
+                seconds = 59;
+            }
+
+            countdownElement.textContent =
+                `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        // Form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            // In a real application, you would send this to a server
+            alert('شكراً لطلبك! 🎉\n\nسنتصل بك قريباً لتأكيد الطلب.\nرقم الطلب: ' + Math.floor(Math.random() * 100000));
+
+            // Reset form
+            this.reset();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
